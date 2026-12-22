@@ -1,0 +1,14 @@
+{
+  "name": "Fuentes Madrid",
+  "short_name": "Fuentes Madrid",
+  "description": "El mapa de las fuentes de Madrid: de beber (y si funcionan), singulares, para mascotas, ornamentales y juegos de agua.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f9ff",
+  "theme_color": "#00639b",
+  "icons": [
+    { "src": "icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
