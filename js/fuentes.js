@@ -1,4 +1,4 @@
-export const TIPOS = ['beber', 'beber_singular', 'mascotas', 'ornamental', 'juegos_agua'];
+export const TIPOS = ['beber', 'beber_singular', 'ornamental', 'juegos_agua', 'mascotas'];
 export const COLORES = {
   beber: '#1976d2',
   beber_singular: '#7b1fa2',
