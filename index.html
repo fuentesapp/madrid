@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fuentes Madrid · Mapa de las fuentes de agua potable y ornamentales</title>
+  <meta name="description" content="El mapa de las fuentes de Madrid: de beber (y si funcionan), singulares, para mascotas, ornamentales y la playa de Madrid Río. Con buscador, filtros y cómo llegar.">
+  <link rel="canonical" href="https://fuentesapp.github.io/madrid/">
+  <meta name="theme-color" content="#00639b">
+  <meta name="color-scheme" content="only light">
+  <meta property="og:title" content="Fuentes Madrid · Mapa de las fuentes de agua potable y ornamentales">
+  <meta property="og:description" content="El mapa de las fuentes de Madrid: de beber, singulares, para mascotas, ornamentales y juegos de agua.">
+  <meta property="og:site_name" content="Fuentes Madrid">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fuentesapp.github.io/madrid/">
+  <meta property="og:image" content="https://fuentesapp.github.io/madrid/compartir/inicio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fuentes Madrid">
+  <link rel="stylesheet" href="maplibre-gl-5.24.1.css">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/textos.js">
+  <link rel="modulepreload" href="js/buscador.js">
+  <link rel="modulepreload" href="js/iconos.js">
+  <link rel="modulepreload" href="js/marcadores.js">
+  <link rel="modulepreload" href="js/publicidad.js">
+  <link rel="modulepreload" href="js/invitacion.js">
+  <link rel="modulepreload" href="js/fuentes.js">
+  <link rel="modulepreload" href="js/direccion.js">
+  <link rel="preload" href="fuentes.json" as="fetch" crossorigin>
+  <link rel="preload" href="mapa/claro.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+</head>
+<body>
+  <div class="portada" id="portada" hidden>
+    <svg class="portada-gota" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z"/></svg>
+    <div class="portada-textos">
+      <p class="portada-nombre">Fuentes Madrid</p>
+      <p class="portada-lema">Agua cerca de ti</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var portada = document.getElementById('portada');
+      var textos = { en: ['Madrid Fountains', 'Water near you'] };
+      var vale = function (codigo) { return codigo === 'es' || !!textos[codigo]; };
+      var idioma = null;
+      try { idioma = localStorage.getItem('idioma'); } catch (error) { idioma = null; }
+      if (!vale(idioma)) {
+        idioma = null;
+        var preferidos = navigator.languages || [navigator.language];
+        for (var i = 0; i < preferidos.length && !idioma; i++) {
+          var codigo = (preferidos[i] || '').slice(0, 2).toLowerCase();
+          if (vale(codigo)) idioma = codigo;
+        }
+      }
+      if (textos[idioma]) {
+        portada.querySelector('.portada-nombre').textContent = textos[idioma][0];
+        portada.querySelector('.portada-lema').textContent = textos[idioma][1];
+      }
+      portada.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.portadaVista = performance.now(); });
+      });
+    })();
+</script>
+  <div id="mapa"></div>
+  <div class="columna" id="columna">
+    <header class="barra">
+      <div class="busqueda">
+        <button class="icono" id="boton-buscar" type="button"></button>
+        <input id="consulta" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="icono" id="borrar" type="button" hidden></button>
+        <a class="icono" id="boton-historias" href="historias/" hidden></a>
+        <button class="icono" id="boton-filtros" type="button" aria-haspopup="dialog"></button>
+        <button class="icono" id="boton-ajustes" type="button" aria-haspopup="dialog"></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </header>
+    <aside class="invitacion" id="invitacion" hidden></aside>
+    <section class="panel" id="panel" hidden></section>
+    <section class="ficha" id="ficha" hidden></section>
+  </div>
+  <button class="fab" id="boton-ubicacion" type="button" aria-pressed="false"></button>
+  <button class="fab extendido" id="boton-lista" type="button"></button>
+  <dialog id="dialogo-filtros" aria-labelledby="titulo-filtros"></dialog>
+  <dialog id="dialogo-ajustes" aria-labelledby="titulo-ajustes"></dialog>
+  <dialog id="dialogo-error" aria-labelledby="titulo-error"></dialog>
+  <dialog id="visor"></dialog>
+  <div class="aviso" id="aviso" role="status" hidden></div>
+  <noscript><p class="sin-js">Fuentes Madrid necesita JavaScript para mostrar el mapa.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+          integrity="sha256-qcniqjbU1bY7Ex8nwScvGiiIPu7MDt3R4Nv65AM7x8k=" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
