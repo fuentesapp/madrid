@@ -651,11 +651,12 @@ function filtrosActivos() {
   const f = estado.filtros;
   return [f.tipos.size > 0, f.soloFuncionan, f.soloConFoto, f.distanciaMaxima != null, f.distritos.size > 0].filter(Boolean).length;
 }
+const tieneImagen = (fuente) => fuente.fotos.length > 0;
 function admite(fuente) {
   const f = estado.filtros;
   if (f.tipos.size && !f.tipos.has(fuente.tipo)) return false;
   if (f.soloFuncionan && !constaQueFunciona(fuente)) return false;
-  if (f.soloConFoto && !fuente.fotos.length) return false;
+  if (f.soloConFoto && !tieneImagen(fuente)) return false;
   if (f.distritos.size && !f.distritos.has(fuente.distrito)) return false;
   if (f.distanciaMaxima != null && estado.posicion && metrosHasta(estado.posicion, fuente) > f.distanciaMaxima) return false;
   return true;
@@ -1341,13 +1342,14 @@ function dato(nombreIcono, lineas, { etiqueta = null, clase = '' } = {}) {
       lineas.map((linea) => el('p', { texto: linea }))));
 }
 const rutaFoto = (foto) => 'fotos/' + encodeURIComponent(foto.archivo);
+const textoFoto = (foto, fuente) => t(foto.aerea ? 'aerea_de' : 'foto_de', titulo(fuente));
 function carrusel(fuente) {
   const fotos = fuente.fotos;
   const pista = el('div', { clase: 'fotos' }, fotos.map((foto, indice) =>
     el('div', { clase: 'foto' },
       el('img', {
         src: rutaFoto(foto),
-        alt: t('foto_de', titulo(fuente)),
+        alt: textoFoto(foto, fuente),
         loading: indice ? 'lazy' : null,
         fetchpriority: indice ? null : 'high',
         decoding: 'async',
@@ -1379,10 +1381,11 @@ function pieDeFotos(fotos, pista) {
     const foto = fotos[indice];
     if (foto.autor) {
       const licencia = /^public domain$/i.test(foto.licencia || '') ? t('dominio_publico') : foto.licencia || '';
-      const texto = (licencia ? t('atribucion_foto_libre', foto.autor, licencia) : t('atribucion_foto_autor', foto.autor)) +
+      const texto = (foto.aerea ? t('atribucion_aerea', foto.autor, licencia)
+        : licencia ? t('atribucion_foto_libre', foto.autor, licencia) : t('atribucion_foto_autor', foto.autor)) +
         (foto.recortada ? t('foto_recortada') : '') + (foto.pixelada ? t('foto_pixelada') : '');
       credito.replaceChildren(foto.origen
-        ? el('a', { href: foto.origen, target: '_blank', rel: 'noopener', title: t('ver_origen_foto'), texto })
+        ? el('a', { href: foto.origen, target: '_blank', rel: 'noopener', title: t(foto.aerea ? 'ver_origen_aerea' : 'ver_origen_foto'), texto })
         : el('span', { texto }));
     } else {
       credito.replaceChildren(el('span', { texto: t('atribucion_fotos') }));
@@ -1409,9 +1412,9 @@ function abrirVisor(fuente, indice = 0) {
     onclick: (evento) => { if (evento.target.tagName !== 'IMG') visor.close(); },
   }, fotos.map((foto) =>
     el('div', { clase: 'visor-foto' },
-      el('img', { src: rutaFoto(foto), alt: t('foto_de', titulo(fuente)), decoding: 'async' }))));
+      el('img', { src: rutaFoto(foto), alt: textoFoto(foto, fuente), decoding: 'async' }))));
   const { pie, actual } = pieDeFotos(fotos, pista);
-  visor.setAttribute('aria-label', t('foto_de', titulo(fuente)));
+  visor.setAttribute('aria-label', textoFoto(fotos[0], fuente));
   visor.replaceChildren(
     pista,
     el('button', { clase: 'icono visor-cerrar', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => visor.close() }, icono('cerrar')),
@@ -1542,7 +1545,7 @@ function pintarFiltros() {
     seccion(t('filtro_tipo'), TIPOS.map(chipTipo)),
     seccion(t('filtro_mostrar'), [
       chipSimple(t('filtro_funcionan'), f.soloFuncionan, () => { f.soloFuncionan = !f.soloFuncionan; filtrosCambiados(); }, 'funcionan-hoja'),
-      estado.fuentes.some((fuente) => fuente.fotos.length)
+      estado.fuentes.some(tieneImagen)
         ? chipSimple(t('filtro_con_foto'), f.soloConFoto, () => { f.soloConFoto = !f.soloConFoto; filtrosCambiados(); }, 'foto')
         : null,
     ].filter(Boolean)),
@@ -1607,7 +1610,8 @@ function pintarAjustes() {
         el('h3', { texto: t('acerca_de') }),
         el('p', { texto: t('acerca_datos') }),
         estado.fechaEstado ? el('p', { texto: t('acerca_estado', fechaLegible(estado.fechaEstado)) }) : null,
-        estado.fuentes.some((fuente) => fuente.fotos.length) ? el('p', { texto: t('acerca_fotos') }) : null,
+        estado.fuentes.some((fuente) => fuente.fotos.some((foto) => !foto.aerea)) ? el('p', { texto: t('acerca_fotos') }) : null,
+        estado.fuentes.some((fuente) => fuente.fotos.some((foto) => foto.aerea)) ? el('p', { texto: t('acerca_aereas') }) : null,
         el('p', { texto: t('acerca_mapa') }),
         el('p', {}, el('a', { href: `acerca/#${estado.idioma}`, texto: t('quienes_somos') })))));
 }
