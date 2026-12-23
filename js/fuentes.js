@@ -17,6 +17,7 @@ export const ICONO_TIPO = {
 };
 export const funciona = (fuente) => fuente.propia || !fuente.estado || fuente.estado === 'operativa';
 export const constaQueFunciona = (fuente) => fuente.propia || fuente.estado === 'operativa';
+export const TIPOS_SIN_ESTADO = ['ornamental', 'juegos_agua'];
 export const colorDe = (fuente) => (fuente.propia ? COLOR_PROPIA : funciona(fuente) ? COLORES[fuente.tipo] : COLOR_SIN_SERVICIO);
 export const iconoDe = (fuente) => (fuente.propia ? 'chincheta' : ICONO_TIPO[fuente.tipo]);
 export const aguaNoPotable = (fuente) => !fuente.propia && (fuente.tipo === 'ornamental' || fuente.tipo === 'juegos_agua');

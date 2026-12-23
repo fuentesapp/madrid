@@ -8,7 +8,7 @@ import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './dire
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn, segundaLinea,
   metrosHasta, formatearDistancia, minutosAPie, lejos, aguaNoPotable, aguaPotable,
-  funciona, constaQueFunciona, soloMascotas,
+  funciona, constaQueFunciona, TIPOS_SIN_ESTADO, soloMascotas,
 } from './fuentes.js';
 const CENTRO_MADRID = [-3.7038, 40.4168];
 const ZOOM_INICIAL = 12;
@@ -655,7 +655,7 @@ const tieneImagen = (fuente) => fuente.fotos.length > 0;
 function admite(fuente) {
   const f = estado.filtros;
   if (f.tipos.size && !f.tipos.has(fuente.tipo)) return false;
-  if (f.soloFuncionan && !constaQueFunciona(fuente)) return false;
+  if (f.soloFuncionan && !constaQueFunciona(fuente) && !(f.tipos.size && TIPOS_SIN_ESTADO.includes(fuente.tipo))) return false;
   if (f.soloConFoto && !tieneImagen(fuente)) return false;
   if (f.distritos.size && !f.distritos.has(fuente.distrito)) return false;
   if (f.distanciaMaxima != null && estado.posicion && metrosHasta(estado.posicion, fuente) > f.distanciaMaxima) return false;
