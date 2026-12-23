@@ -197,7 +197,7 @@ function paginaComun(fuente) {
   const paginas = !fuente.propia && (estado.textos[estado.idioma] || {}).paginas;
   return (paginas && (paginas[fuente.id] || paginas[fuente.tipo])) || null;
 }
-const tienePagina = (fuente) => bloquesDe(fuente).length > 0 && !paginaComun(fuente);
+const tienePagina = () => false;
 const rutaPagina = (fuente) => `${RAIZ.pathname}${CARPETA_PAGINAS[estado.idioma]}${encodeURIComponent(fuente.id)}/`;
 const rutaFicha = (fuente) => `${RAIZ.pathname}?id=${encodeURIComponent(fuente.id)}`;
 function paginaDeLaDireccion() {
