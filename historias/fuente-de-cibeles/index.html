@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,7 +157,15 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
@@ -165,7 +202,7 @@ dialog.foto p a { color: inherit; }
       <figure class="lado"><a class="ampliar" href="../../imagenes/cibeles/antes-de-1895.webp" title="Ampliar la foto"><img src="../../imagenes/cibeles/antes-de-1895.webp" loading="lazy" decoding="async" width="740" height="816" alt="Fotografía antigua en tono sepia de la fuente de Cibeles, con los leones a la izquierda y árboles sin hojas detrás"></a><figcaption>Entre 1862 y 1876, todavía a un lado del paseo. Detrás del carro no hay niños. <a href="https://commons.wikimedia.org/wiki/File:Cybelefontein_op_het_Plaza_de_Cibeles_te_Madrid_FONTAINE_DE_CYBELE_AU_PRADO,_MADRID_(titel_op_object),_RP-F-F07654.jpg" target="_blank" rel="noopener">Foto: Rijksmuseum · CC0 · recortada</a></figcaption></figure>
       <p>La fuente nació al principio de Recoletos, junto al palacio de Buenavista, y miraba a <a href="../../historias/fuente-de-neptuno/">Neptuno</a><sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-8" title="Bibliotecas de Madrid: La verja de la diosa Cibeles">8</a></sup>. El suelo de las calles fue subiendo y la diosa se quedó medio hundida<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>.</p>
       <p>El arquitecto municipal José López Sallaberry propuso llevarla al centro de la plaza y girarla hacia la Puerta del Sol. La Academia de Bellas Artes se opuso y la obra no empezó hasta 1894<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>. El giro tenía una pega: la trasera del carro, sin adornos, iba a quedar de cara a la Puerta de Alcalá. Para vestirla se añadieron los dos niños, de mármol italiano de Carrara<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-9" title="Cadernos do Laboratorio Xeolóxico de Laxe: estudio de la piedra de la Cibeles (2020)">9</a></sup>.</p>
-      <p>La rodeaba una verja que se quitó después de la guerra y a la que se le perdió la pista. Según las bibliotecas municipales, hasta finales del siglo XX no se supo dónde estaba: cercando un recinto de la Policía Municipal, cerca del puente de los Franceses<sup class="r"><a href="#ref-8" title="Bibliotecas de Madrid: La verja de la diosa Cibeles">8</a> <a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>.</p>
+      <p>La rodeaba una verja que se quitó después de la guerra y a la que se le perdió la pista. Según las bibliotecas municipales, hasta finales del siglo XX no se supo dónde estaba: cercando un recinto de la Policía Municipal, cerca del puente de los Franceses<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-8" title="Bibliotecas de Madrid: La verja de la diosa Cibeles">8</a></sup>.</p>
       <ol class="hitos">
         <li><span class="cuando">1895</span><span>La diosa estrena sitio el 15 de mayo, con la obra aún sin terminar<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>.</span></li>
         <li><span class="cuando">1968</span><span><a href="../../historias/herrero-palacios/">Manuel Herrero Palacios</a> le da el aspecto de hoy, con el agua cayendo en escalones y los dos chorros altos<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-9" title="Cadernos do Laboratorio Xeolóxico de Laxe: estudio de la piedra de la Cibeles (2020)">9</a></sup>.</span></li>
@@ -180,7 +217,7 @@ if (location.hash === '#anuncio') document.currentScript.parentElement.classList
 </script>
       </aside>
       <h2>La linda tapada</h2>
-      <p>La metralla llegó antes que los ladrillos. En los primeros meses de la guerra un bombardeo le hirió un brazo y la nariz, y a uno de los leones le arrancó el hocico<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-1" title="Telemadrid, Desmontando Madrid: quién protegió los monumentos en la guerra (18-10-2021)">1</a></sup>. En 1937 la encerraron en una especie de pirámide: un muro de ladrillo relleno de tierra y cubierto de sacos<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-1" title="Telemadrid, Desmontando Madrid: quién protegió los monumentos en la guerra (18-10-2021)">1</a></sup>. Dirigió la obra el arquitecto Teodoro Anasagasti<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>.</p>
+      <p>La metralla llegó antes que los ladrillos. En los primeros meses de la guerra un bombardeo le hirió un brazo y la nariz, y a uno de los leones le arrancó el hocico<sup class="r"><a href="#ref-1" title="Telemadrid, Desmontando Madrid: quién protegió los monumentos en la guerra (18-10-2021)">1</a> <a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>. En 1937 la encerraron en una especie de pirámide: un muro de ladrillo relleno de tierra y cubierto de sacos<sup class="r"><a href="#ref-1" title="Telemadrid, Desmontando Madrid: quién protegió los monumentos en la guerra (18-10-2021)">1</a> <a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>. Dirigió la obra el arquitecto Teodoro Anasagasti<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a></sup>.</p>
       <div class="destacado"><p class="rotulo">La Cibeles de Moscú</p><p>En noviembre de 1937 la República regaló a la Unión Soviética, en agradecimiento por su apoyo, una copia de la fuente emparedada. Era de madera y estaba hecha como las fallas de Valencia, que se construyen para quemarlas. Lo contó en 2019 una exposición en Moscú, para la que el artista español Fernando Sánchez Castillo hizo una nueva<sup class="r"><a href="#ref-2" title="elDiario.es: la Cibeles de Moscú y la «linda tapada» (28-7-2019)">2</a> <a href="#ref-14" title="Museo Schusev de Moscú: Ephemeral Treasures (2019)">14</a></sup>.</p></div>
       <h2>Una mano con fecha</h2>
       <p>La diosa ha perdido una mano tres veces. La primera, en 1931, el día en que se proclamó la República<sup class="r"><a href="#ref-5" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">5</a> <a href="#ref-15" title="Libertad Digital: la Cibeles vuelve a perder la mano (22-9-2002)">15</a></sup>. La segunda, en julio de 1994, mientras se celebraba un 3-0 de España a Suiza en el Mundial<sup class="r"><a href="#ref-16" title="El Español: la letra pequeña de la cirugía de la Cibeles (29-5-2025)">16</a> <a href="#ref-17" title="Diario de León: A la sombra de un león (10-10-2005)">17</a></sup>. La tercera, una madrugada de septiembre de 2002: un joven que se bañaba con sus amigos se subió a ella y el brazo cedió<sup class="r"><a href="#ref-17" title="Diario de León: A la sombra de un león (10-10-2005)">17</a></sup>.</p>

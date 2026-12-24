@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,7 +157,15 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
@@ -161,7 +198,7 @@ dialog.foto p a { color: inherit; }
       <p><a href="../../../en/stories/ventura-rodriguez/">Ventura Rodríguez</a> designed it as the centrepiece of the <a href="../../../en/stories/paseo-del-prado/">Salón del Prado</a>, the new promenade of King Charles III of Spain. By 1780 the basin was ready, with a temporary Apollo standing in it. He was the work of José Panuche, helped by the brothers Roberto and Luis Michel<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>.</p>
       <p>The real Apollo was stuck in the quarry. The chosen sculptor, Manuel Álvarez, had his models of the four Seasons ready by December 1781. But at Redueña, in the Madrid hills, there were no blocks as big as he needed. They did not arrive until 1787<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>.</p>
       <p>Nor was Álvarez a man to cut corners. His fellow artists called him ‘the Greek’, according to Ceán Bermúdez’s dictionary of Spanish artists, because he was so keen to imitate the ancients and so painstaking about finishing his work<sup class="r"><a href="#ref-6" title="Ceán Bermúdez, Diccionario: Manuel Álvarez">6</a></sup>. He died in 1797<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a> <a href="#ref-7" title="Academia de San Fernando: obras de Manuel Álvarez de la Peña">7</a></sup>. The city council says he left the Seasons finished and the god half carved<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>; Ceán’s dictionary, on the other hand, lists all five statues as unfinished<sup class="r"><a href="#ref-6" title="Ceán Bermúdez, Diccionario: Manuel Álvarez">6</a></sup>.</p>
-      <p>Two years later the job passed to Alfonso Giraldo Bergaz<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. He finished it in 1802, according to the city’s tourist website, or in April 1803, according to Mercedes Gómez, who writes the blog Arte en Madrid<sup class="r"><a href="#ref-5" title="Turismo de Madrid: Fuente de Apolo">5</a> <a href="#ref-4" title="Arte en Madrid, Mercedes Gómez: La escultura de Alfonso Bergaz en Madrid (18-12-2016)">4</a></sup>.</p>
+      <p>Two years later the job passed to Alfonso Giraldo Bergaz<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. He finished it in 1802, according to the city’s tourist website, or in April 1803, according to Mercedes Gómez, who writes the blog Arte en Madrid<sup class="r"><a href="#ref-4" title="Arte en Madrid, Mercedes Gómez: La escultura de Alfonso Bergaz en Madrid (18-12-2016)">4</a> <a href="#ref-5" title="Turismo de Madrid: Fuente de Apolo">5</a></sup>.</p>
       <div class="destacado"><p class="rotulo">41 days on the road</p><p>That is how long the haul from Redueña to Madrid took. The load was two stones of seven tonnes and one of eight, for the god himself<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>.</p></div>
       <h2>The sculptor left out of the dictionary</h2>
       <figure class="lado estrecha"><a class="ampliar" href="../../../imagenes/apolo/dios-2019.webp" title="Enlarge photo"><img src="../../../imagenes/apolo/dios-2019.webp" loading="lazy" decoding="async" width="600" height="800" alt="Apollo up close: a curly-haired young man, bare-chested and holding a lyre, among scaffolding strewn with dry leaves"></a><figcaption>The god Bergaz finished, seen from the scaffolding during restoration work in 2019. <a href="https://commons.wikimedia.org/wiki/File:Estatua_de_Apolo_en_el_Paseo_del_Prado.jpg" target="_blank" rel="noopener">Photo: Pedro Ortega Ventureira · CC BY-SA 4.0</a></figcaption></figure>
@@ -178,10 +215,10 @@ if (location.hash === '#anuncio') document.currentScript.parentElement.classList
       <h2>One question, three answers</h2>
       <p>What is Apollo doing between Cybele and Neptune? The city council explains it in three different ways. In its record of this fountain, Apollo is the king, keeping watch from the centre; on one side he has farming, which is Cybele, and on the other trade with the colonies, which is Neptune<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. In its record of the Cybele fountain, the three are the four elements: earth, water and an Apollo who has to be both air and fire<sup class="r"><a href="#ref-2" title="Ayuntamiento de Madrid, Monumenta: Fuente de Cibeles">2</a></sup>. And on its tourist website they are the king’s power on land, at sea and over the arts and sciences<sup class="r"><a href="#ref-9" title="Turismo de Madrid: Paisaje de la Luz">9</a></sup>.</p>
       <p>The spot, at least, has not changed. Of the three, Apollo is the only one still standing where it was first put, according to the broadcaster Telemadrid<sup class="r"><a href="#ref-10" title="Telemadrid, Desmontando Madrid: las fuentes de los Borbones (25-2-2021)">10</a></sup>.</p>
-      <h2>True or legend?</h2>
+      <h2>True or false?</h2>
       <figure class="ancha"><a class="ampliar" href="../../../imagenes/apolo/noche.webp" title="Enlarge photo"><img src="../../../imagenes/apolo/noche.webp" loading="lazy" decoding="async" width="1280" height="854" alt="The Apollo fountain lit in white at night, with a jet on each side and an amber-coloured building behind"></a><figcaption>The fountain at night, in September 2024. <a href="https://commons.wikimedia.org/wiki/File:Fuente_de_Apolo_-_Madrid_08.jpg" target="_blank" rel="noopener">Photo: Javier Perez Montes · CC BY-SA 4.0</a></figcaption></figure>
       <div class="caso"><p class="dicen">Apollo has the face of King Charles III.</p><p class="dicho"><strong class="veredicto sinpruebas">Unproven.</strong>It gets repeated online. The website Waymarking, for one, states it as fact with no document to back it up<sup class="r"><a href="#ref-11" title="Waymarking: Fuente de Apolo">11</a></sup>. The council’s record says the god stands for the king as a symbol; it says nothing about a portrait<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. And by the time Bergaz finished him, the king was Charles III’s son, Charles IV.</p></div>
-      <div class="caso"><p class="dicen">It was made for the wedding of the future King Ferdinand VII.</p><p class="dicho"><strong class="veredicto medias">Partly true.</strong>The fountain came first: it was designed in 1777<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. What the wedding brought was the rush. According to the city’s tourist website, Charles IV and the queen wanted it unveiled to mark their son Ferdinand’s marriage to Maria Antonia of Naples<sup class="r"><a href="#ref-5" title="Turismo de Madrid: Fuente de Apolo">5</a></sup>. The couple married in the autumn of 1802<sup class="r"><a href="#ref-12" title="El Español: Fernando VII y las mujeres (3-6-2024)">12</a> <a href="#ref-13" title="¡Hola!: María Antonia de Nápoles (2016)">13</a></sup> and the fountain was opened in 1803<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. That it served to celebrate the match is something ‘people say’, and Telemadrid and the Mirador Madrid guide leave it at that, with no further proof<sup class="r"><a href="#ref-10" title="Telemadrid, Desmontando Madrid: las fuentes de los Borbones (25-2-2021)">10</a> <a href="#ref-3" title="Mirador Madrid: Fuente de Apolo o de las Cuatro Estaciones">3</a></sup>.</p></div>
+      <div class="caso"><p class="dicen">It was made for the wedding of the future King Ferdinand VII.</p><p class="dicho"><strong class="veredicto medias">Partly true.</strong>The fountain came first: it was designed in 1777<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. What the wedding brought was the rush. According to the city’s tourist website, Charles IV and the queen wanted it unveiled to mark their son Ferdinand’s marriage to Maria Antonia of Naples<sup class="r"><a href="#ref-5" title="Turismo de Madrid: Fuente de Apolo">5</a></sup>. The couple married in the autumn of 1802<sup class="r"><a href="#ref-12" title="El Español: Fernando VII y las mujeres (3-6-2024)">12</a> <a href="#ref-13" title="¡Hola!: María Antonia de Nápoles (2016)">13</a></sup> and the fountain was opened in 1803<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>. That it served to celebrate the match is something ‘people say’, and Telemadrid and the Mirador Madrid guide leave it at that, with no further proof<sup class="r"><a href="#ref-3" title="Mirador Madrid: Fuente de Apolo o de las Cuatro Estaciones">3</a> <a href="#ref-10" title="Telemadrid, Desmontando Madrid: las fuentes de los Borbones (25-2-2021)">10</a></sup>.</p></div>
       <div class="caso"><p class="dicen">It dates from 1777: it says so on the stone.</p><p class="dicho"><strong class="veredicto medias">Partly true.</strong>So it does. The Mirador Madrid guide copies out the inscription: it is dedicated to Charles III and ends in MDCCLXXVII<sup class="r"><a href="#ref-3" title="Mirador Madrid: Fuente de Apolo o de las Cuatro Estaciones">3</a></sup>. But that is the year of the design. By the day of the unveiling Charles III was no longer king<sup class="r"><a href="#ref-1" title="Ayuntamiento de Madrid, Monumenta: Fuente de Apolo">1</a></sup>.</p></div>
       <h2>What to look for when you are there</h2>
       <figure class="lado"><a class="ampliar" href="../../../imagenes/apolo/caras.webp" title="Enlarge photo"><img src="../../../imagenes/apolo/caras.webp" loading="lazy" decoding="async" width="740" height="494" alt="Pedestal with a carved face above two shells spilling water into the basin; on top, two seated figures, one hunched inside a cloak"></a><figcaption>One of the sides in October 2015: two Seasons, one of the faces and the shells. <a href="https://commons.wikimedia.org/wiki/File:Madrid_2015_10_25_3054_(26495745996).jpg" target="_blank" rel="noopener">Photo: Harvey Barrison · CC BY-SA 2.0</a></figcaption></figure>

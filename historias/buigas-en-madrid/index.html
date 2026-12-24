@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,7 +157,15 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
@@ -152,14 +189,14 @@ dialog.foto p a { color: inherit; }
         <div><dt>Dónde</dt><dd>Plaza de San Juan de la Cruz, en el paseo de la Castellana</dd></div>
         <div><dt>Cuándo</dt><dd>A cualquier hora: está en la calle</dd></div>
         <div><dt>Precio</dt><dd>Gratis</dd></div>
-        <div><dt>De cuándo es</dt><dd>De 1963, 1964 o 1965, según quién lo cuente<sup class="r"><a href="#ref-5" title="Madrid y sus fuentes: La fuente de la plaza de San Juan de la Cruz (6-9-2018)">5</a> <a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup></dd></div>
+        <div><dt>De cuándo es</dt><dd>De 1963, 1964 o 1965, según quién lo cuente<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-5" title="Madrid y sus fuentes: La fuente de la plaza de San Juan de la Cruz (6-9-2018)">5</a></sup></dd></div>
         <div><dt>De quién</dt><dd>Carles Buïgas, con el arquitecto municipal Manuel Herrero Palacios<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup></dd></div>
       </dl>
       <p class="botones"><a class="boton" href="../../?id=o-461809">Ver la fuente en el mapa</a> <a class="boton segundo" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.441207,-3.691743&amp;travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a></p>
       <h2>El de la Font Màgica</h2>
       <figure class="lado"><a class="ampliar" href="../../imagenes/buigas-en-madrid/maleta.webp" title="Ampliar la foto"><img src="../../imagenes/buigas-en-madrid/maleta.webp" loading="lazy" decoding="async" width="740" height="556" alt="Maleta negra abierta, forrada de rojo y llena de placas de vidrio puestas en fila"></a><figcaption>La maleta de Buïgas con sus diapositivas de vidrio, de 1925 a 1940, expuesta en el Museo de Arte de Cerdanyola en 2017. <a href="https://commons.wikimedia.org/wiki/File:Museu_Cerdanyola_-_Maleta_de_Carles_Bu%C3%AFgas_01.jpg" target="_blank" rel="noopener">Foto: Jordiferrer · CC BY-SA 4.0</a></figcaption></figure>
-      <p>Carles Buïgas nació en Barcelona en 1898, según la academia de ciencias de aquella ciudad, de la que fue miembro; el Ayuntamiento de Madrid lo hace nacer en Cerdanyola, cerca de allí<sup class="r"><a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a> <a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup>. Suyas son las fuentes de luz de la Exposición de 1929, en Montjuïc<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-7" title="Fuentes Barcelona: La Font Màgica de Montjuïc">7</a></sup>.</p>
-      <p>Después llevó el agua y la luz a exposiciones de París, Lieja, Lisboa, Roma y Bruselas, a las Coves del Drac de Mallorca y a un teatro de Santo Domingo<sup class="r"><a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a></sup>. Cuando se estrenó la fuente de la Castellana ya había cumplido los sesenta y cinco<sup class="r"><a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a> <a href="#ref-5" title="Madrid y sus fuentes: La fuente de la plaza de San Juan de la Cruz (6-9-2018)">5</a> <a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup>.</p>
+      <p>Carles Buïgas nació en Barcelona en 1898, según la academia de ciencias de aquella ciudad, de la que fue miembro; el Ayuntamiento de Madrid lo hace nacer en Cerdanyola, cerca de allí<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a></sup>. Suyas son las fuentes de luz de la Exposición de 1929, en Montjuïc<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-7" title="Fuentes Barcelona: La Font Màgica de Montjuïc">7</a></sup>.</p>
+      <p>Después llevó el agua y la luz a exposiciones de París, Lieja, Lisboa, Roma y Bruselas, a las Coves del Drac de Mallorca y a un teatro de Santo Domingo<sup class="r"><a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a></sup>. Cuando se estrenó la fuente de la Castellana ya había cumplido los sesenta y cinco<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-5" title="Madrid y sus fuentes: La fuente de la plaza de San Juan de la Cruz (6-9-2018)">5</a> <a href="#ref-6" title="Reial Acadèmia de Ciències i Arts de Barcelona: Carles Buïgas i Sans">6</a></sup>.</p>
       <h2>¿Una fuente o dos?</h2>
       <figure class="ancha"><a class="ampliar" href="../../imagenes/buigas-en-madrid/noche.webp" title="Ampliar la foto"><img src="../../imagenes/buigas-en-madrid/noche.webp" loading="lazy" decoding="async" width="1280" height="956" alt="La fuente de noche: agua dorada en el centro y un anillo de chorros blancos alrededor"></a><figcaption>Iluminada, en diciembre de 2010. <a href="https://commons.wikimedia.org/wiki/File:Fuente_de_los_Nuevos_Ministerios_(Madrid)_03.jpg" target="_blank" rel="noopener">Foto: hunor76 · CC BY-SA 2.0</a></figcaption></figure>
       <p>Aquí las versiones chocan. El Ayuntamiento habla de una sola: Buïgas la hizo hacia 1964, con <a href="../../historias/herrero-palacios/">Manuel Herrero Palacios</a>, como fuente de juegos de luz y agua, y al poco se desmontó y volvió a montarse quieta. Según su autor, con tanto tráfico no había quien contemplara una fuente así<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup>.</p>
@@ -178,7 +215,7 @@ dialog.foto p a { color: inherit; }
         <li><span class="cuando">2010</span><span>Lo derriban para poner unas sillas voladoras, la Star Flyer<sup class="r"><a href="#ref-1" title="Historias Matritenses: Se va el Platillo Volante del Parque de Atracciones (abril de 2010)">1</a> <a href="#ref-2" title="The Coaster Kings: historia del Parque de Atracciones de Madrid (en inglés)">2</a></sup>.</span></li>
       </ol>
       <h2>¿Verdad o leyenda?</h2>
-      <div class="caso"><p class="dicen">La de Nuevos Ministerios fue la primera fuente de España con luces y juegos de agua.</p><p class="dicho"><strong class="veredicto leyenda">Leyenda.</strong>Lo dice una web de Chamberí<sup class="r"><a href="#ref-9" title="Chamberí 30 días: el anillo de agua de San Juan de la Cruz (22-10-2021)">9</a></sup>, pero la Font Màgica de Montjuïc es de 1929, y del mismo autor<sup class="r"><a href="#ref-7" title="Fuentes Barcelona: La Font Màgica de Montjuïc">7</a> <a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a></sup>.</p></div>
+      <div class="caso"><p class="dicen">La de Nuevos Ministerios fue la primera fuente de España con luces y juegos de agua.</p><p class="dicho"><strong class="veredicto leyenda">Leyenda.</strong>Lo dice una web de Chamberí<sup class="r"><a href="#ref-9" title="Chamberí 30 días: el anillo de agua de San Juan de la Cruz (22-10-2021)">9</a></sup>, pero la Font Màgica de Montjuïc es de 1929, y del mismo autor<sup class="r"><a href="#ref-3" title="Ayuntamiento de Madrid, Monumenta: Fuente de la plaza de San Juan de la Cruz">3</a> <a href="#ref-7" title="Fuentes Barcelona: La Font Màgica de Montjuïc">7</a></sup>.</p></div>
       <div class="caso"><p class="dicen">El platillo volante daba vueltas.</p><p class="dicho"><strong class="veredicto sinpruebas">Sin pruebas.</strong>Se decía. El autor del blog que cuenta su historia nunca lo vio girar. En los comentarios, a un lector le dijo un amigo que sí, muy despacio, y otro lo llama bulo<sup class="r"><a href="#ref-1" title="Historias Matritenses: Se va el Platillo Volante del Parque de Atracciones (abril de 2010)">1</a></sup>. La revista Agente Provocador también cree que era un bulo, y que se usaba de reclamo<sup class="r"><a href="#ref-10" title="Agente Provocador: Cenar en un platillo volante">10</a></sup>.</p></div>
       <h2>Para verla</h2>
       <ul class="practico">

@@ -4,7 +4,7 @@ import { icono } from './iconos.js';
 import { crearMarcadores, marcadorDe, ordenDe, ELEGIDO } from './marcadores.js';
 import { anuncioFicha, pedirAnuncioFicha, anuncioTexto, pedirAnunciosTexto, hayAvisoDeConsentimiento, cambiarConsentimiento, colocarEscudo } from './publicidad.js';
 import { invitacionPara, cerrarInvitacion, ENLACE_PLAY } from './invitacion.js';
-import { CARPETA_PAGINAS, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
+import { CARPETA_PAGINAS, filtroDelEnlace, paginaDeLaRuta, pedidoDelEnlace, ultimo } from './direccion.js';
 import {
   TIPOS, COLORES, colorDe, iconoDe, leerFuentes, titulo as tituloEn, detalle as detalleEn, segundaLinea,
   metrosHasta, formatearDistancia, minutosAPie, lejos, aguaNoPotable, aguaPotable,
@@ -67,6 +67,7 @@ const estado = {
   posicionPintada: null,
   vigilancia: null,
   centrarAlUbicar: false,
+  encuadrado: false,
   vista: 'mapa',
   seleccion: null,
   ampliada: false,
@@ -217,7 +218,11 @@ function atenderEnlace() {
     return;
   }
   const pedido = pedidoDelEnlace(location.search, (id) => estado.porId.has(id), location.href);
-  if (!pedido) return;
+  if (!pedido) {
+    const filtro = filtroDelEnlace(location.search, estado.distritos);
+    if (filtro) verDistrito(filtro);
+    return;
+  }
   if (pedido.id) {
     abrirFicha(estado.porId.get(pedido.id), { acercar: true, saltar: true });
   } else if (pedido.compartida) {
@@ -228,6 +233,13 @@ function atenderEnlace() {
     aviso(t('enlace_no_valido'));
     cambiarHistorial('replace', null, RAIZ.pathname);
   }
+}
+function verDistrito({ distrito, tipos }) {
+  estado.filtros = { ...filtrosVacios(estado.filtros.orden), tipos: new Set(tipos), distritos: new Set([distrito]) };
+  filtrosCambiados();
+  const fuentes = fuentesVisibles();
+  encuadrar(fuentes);
+  aviso(t('viendo_distrito', distrito, fuentes.length));
 }
 let pasoAmpliado = null;
 function cambiarHistorial(modo, estadoNuevo, direccion) {
@@ -639,6 +651,16 @@ function centrarEn(fuente, { acercar = true, saltar = false, techoFicha = null, 
     duration: saltar || sinAnimaciones.matches ? 0 : duracion,
   });
 }
+function encuadrar(fuentes) {
+  if (!mapa || !fuentes.length) return;
+  estado.encuadrado = true;
+  const limites = new maplibregl.LngLatBounds();
+  for (const fuente of fuentes) limites.extend([fuente.lon, fuente.lat]);
+  const padding = pantallaAncha.matches
+    ? { top: 48, bottom: 48, left: $('columna').offsetWidth + 48, right: 48 }
+    : { top: finDeLaBarra() + 28, bottom: 84, left: 28, right: 28 };
+  mapa.fitBounds(limites, { padding, maxZoom: ZOOM_DETALLE, duration: 0 });
+}
 function finDeLaBarra() {
   const barra = $('columna').querySelector('.barra').getBoundingClientRect().bottom;
   const invitacion = $('invitacion');
@@ -777,7 +799,7 @@ async function ubicarAlEntrar() {
     if (anterior === 'pedida' || anterior === 'negada') return;
     if (!anterior) guardarRespuestaUbicacion('pedida');
   }
-  ubicar({ centrar: !estado.seleccion, avisar: false, soloSiCerca: true });
+  ubicar({ centrar: !estado.seleccion && !estado.encuadrado, avisar: false, soloSiCerca: true });
 }
 function respuestaUbicacion() {
   try {
@@ -1236,12 +1258,12 @@ function pintarFicha() {
   }
   const modelo = fuente.modelo && fuente.modelo[estado.idioma];
   if (modelo) partes.push(dato('info', [modelo], { etiqueta: t('modelo') }));
+  const medida = (n) => new Intl.NumberFormat(estado.idioma, { useGrouping: 'always' }).format(n);
   const cifras = [
-    fuente.chorros ? t('chorros', fuente.chorros) : '',
-    fuente.luces ? t('luces', fuente.luces) : '',
-    fuente.superficie ? t('superficie', new Intl.NumberFormat(estado.idioma).format(fuente.superficie)) : '',
-  ].filter(Boolean);
-  if (cifras.length) partes.push(dato('info', [cifras.join(' · ')]));
+    [fuente.volumen && t('volumen', medida(fuente.volumen)), fuente.superficie && t('superficie', medida(fuente.superficie))],
+    [fuente.chorros && t('chorros', fuente.chorros), fuente.luces && t('luces', fuente.luces)],
+  ].map((linea) => linea.filter(Boolean).join(' · ')).filter(Boolean);
+  if (cifras.length) partes.push(dato('info', cifras));
   if (aguaNoPotable(fuente)) partes.push(dato('no_potable', [t('no_potable')], { clase: 'no-potable' }));
   if (fuente.tipo === 'mascotas' && !soloMascotas(fuente)) partes.push(dato('pata', [t('uso_personas_y_mascotas')]));
   if (fuente.accesible) partes.push(dato('accesible', [t('accesible')]));
@@ -1640,7 +1662,7 @@ function aviso(texto, { fijo = false } = {}) {
   caja.textContent = texto;
   caja.hidden = false;
   clearTimeout(temporizadorAviso);
-  if (!fijo) temporizadorAviso = setTimeout(ocultarAviso, 4000);
+  if (!fijo) temporizadorAviso = setTimeout(ocultarAviso, Math.max(4000, 70 * texto.length));
 }
 function ocultarAviso() {
   clearTimeout(temporizadorAviso);

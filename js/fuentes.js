@@ -47,6 +47,7 @@ export function leerFuentes(json) {
       accesible: !!f.accesible,
       chorros: f.chorros || 0,
       luces: f.luces || 0,
+      volumen: f.volumen || 0,
       superficie: f.superficie || 0,
       horarioVerano: f.horario_verano || '',
       notas: '',

@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,7 +157,15 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
@@ -161,7 +198,7 @@ dialog.foto p a { color: inherit; }
       <p>The job was bought and sold, customers included. That was against the rules, and the deals were usually done in secret<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>. Monlau, in his 1850 guide to Madrid, mentions prices of 1,000 to 2,000 reales<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>; in 1823 someone had paid 4,327 for a place at the Puerta del Sol fountain<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>. To give an idea: 2,000 reales would keep one household in daily barrels for some eighteen years<sup class="r"><a href="#ref-4" title="Rafo y Ribera, memoria sobre la conducción de aguas a Madrid (1849)">4</a></sup>.</p>
       <h2>Run to a fire, yes. Run for the sake of it, no</h2>
       <figure class="ancha"><a class="ampliar" href="../../../imagenes/aguadores/anton-martin-estereo.webp" title="Enlarge photo"><img src="../../../imagenes/aguadores/anton-martin-estereo.webp" loading="lazy" decoding="async" width="1280" height="638" alt="Card with two almost identical photographs of a cobbled square: houses with balconies, a tall fountain and a stall with an awning"></a><figcaption>The square in the painting, in a stereoscopic view of between 1850 and 1880. The label got the name wrong: ‘San Antonio y Martín’. <a href="https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Fuente_de_la_Fama_te_Madrid_Madrid_Fuente_y_Plaza_de_San_Antonio_y_Martin._(titel_op_object),_RP-F-F07738.jpg" target="_blank" rel="noopener">Photo: Rijksmuseum · CC0</a></figcaption></figure>
-      <p>The fire duty was serious. The first man to arrive earned 80 reales, and the next ones 20<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>. Anyone who failed to turn up was fined ten ducats, and if he did it again he lost his licence<sup class="r"><a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a> <a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>.</p>
+      <p>The fire duty was serious. The first man to arrive earned 80 reales, and the next ones 20<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>. Anyone who failed to turn up was fined ten ducats, and if he did it again he lost his licence<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a> <a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a></sup>.</p>
       <p>Otherwise, no rushing. As early as 1501, according to the website iAgua, the town council was threatening ten days in chains for anyone who raced through the streets with the water donkeys, because they knocked people over<sup class="r"><a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a></sup>.</p>
       <h2>In step</h2>
       <p>The men with donkeys lost out in the end. The Asturians arrived, with wooden barrels and a marching step, and took over the trade, or so Capmany wrote in his 1863 book on Madrid’s streets<sup class="r"><a href="#ref-6" title="Capmany, «Origen de las calles de Madrid» (1863)">6</a></sup>. A count from the first third of the 19th century lists 771 carriers: 682 were Asturian and 85 Galician<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>.</p>
@@ -181,7 +218,7 @@ if (location.hash === '#anuncio') document.currentScript.parentElement.classList
       <h2>The tap did not win overnight</h2>
       <p>Some people were keen to see the back of them. From 1845 the city put in neighbourhood spouts for residents only<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>, and in 1849 the newspapers were calling for new fountains and, while they were at it, for an end to the water carriers and their rows<sup class="r"><a href="#ref-11" title="Ayuntamiento de Madrid, Monumenta: fuente de la Cruz Verde">11</a></sup>.</p>
       <p>In 1858 <a href="../../../en/stories/water-tunnels/">water arrived from the river Lozoya</a>, in the mountains. Five years later Capmany was already seeing fewer carriers, because many homes had it indoors<sup class="r"><a href="#ref-6" title="Capmany, «Origen de las calles de Madrid» (1863)">6</a></sup>. Fewer, but not none: in 1874 a set of rules for the trade was still being printed, with 38 articles<sup class="r"><a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a></sup>.</p>
-      <h2>True or legend?</h2>
+      <h2>True or false?</h2>
       <div class="caso"><p class="dicen">The water carriers sold water.</p><p class="dicho"><strong class="veredicto medias">Partly true.</strong>At the fountain the water was free. What they charged for was the carrying: bringing it to the house and up the stairs<sup class="r"><a href="#ref-4" title="Rafo y Ribera, memoria sobre la conducción de aguas a Madrid (1849)">4</a></sup>.</p></div>
       <div class="caso"><p class="dicen">Lope de Vega, the great playwright of Spain’s Golden Age, blessed the water carriers’ chapel.</p><p class="dicho"><strong class="veredicto sinpruebas">Unproven.</strong>Capmany told the story in 1863, more than two centuries late and without showing any document. In his version, the carriers bought some figures of the Flight into Egypt from a priest who painted, set up a chapel for them, and Lope blessed it. That, he says, was the start of the fund they used to help one another<sup class="r"><a href="#ref-6" title="Capmany, «Origen de las calles de Madrid» (1863)">6</a></sup>.</p></div>
       <h2>Where to look for them today</h2>

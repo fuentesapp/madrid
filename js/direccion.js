@@ -29,6 +29,15 @@ export function pedidoDelEnlace(busqueda, existe, enlace = '') {
   const compartida = fuenteDelEnlace(parametros, enlace);
   return compartida ? { compartida } : { noValido: true };
 }
+export const rutaDeDistrito = (nombre) => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function filtroDelEnlace(busqueda, distritos) {
+  const parametros = new URLSearchParams(busqueda);
+  const ruta = (ultimo(parametros, 'distrito') || '').trim().toLowerCase();
+  const distrito = ruta && distritos.find((nombre) => rutaDeDistrito(nombre) === ruta);
+  if (!distrito) return null;
+  return { distrito, tipos: ultimo(parametros, 'tipo') === 'beber' ? ['beber', 'beber_singular'] : [] };
+}
 function fuenteDelEnlace(parametros, enlace) {
   const texto = (clave, largo) => (ultimo(parametros, clave) || '').trim().slice(0, largo);
   const numero = (clave) => {

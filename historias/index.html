@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,11 +157,21 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
 </style>
+  <meta name="google-adsense-account" content="ca-pub-4511734722878254">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511734722878254" crossorigin="anonymous"></script>
 </head>
 <body>
 <img class="fondo" src="../imagenes/historias/portada.webp" srcset="../imagenes/historias/portada-1200.webp 1200w, ../imagenes/historias/portada.webp 1600w" sizes="(min-width: 48rem) 44rem, calc(100vw - 1.2rem)" alt="" aria-hidden="true">
@@ -170,7 +209,29 @@ dialog.foto p a { color: inherit; }
         <li><a href="../historias/herrero-palacios/"><img src="../imagenes/herrero-palacios/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Manuel Herrero Palacios</strong>Llenó Madrid de fuentes. Unas cambiaron de sitio y otras ya no están.</span></a></li>
         <li><a href="../historias/buigas-en-madrid/"><img src="../imagenes/buigas-en-madrid/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Buïgas en Madrid</strong>El de la Font Màgica dejó en Madrid una fuente y un platillo volante.</span></a></li>
       </ul>
-      <p class="pie"><a href="../acerca/#es">Quiénes somos, contacto y privacidad</a></p>
+      <h2>Distrito a distrito</h2>
+      <p>Sus fuentes por zonas, para ir a pie: su historia, sus fotos y dónde hay agua para beber.</p>
+      <ul class="tarjetas">
+        <li><a href="../distritos/centro/"><img src="../imagenes/distrito-centro/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Centro</strong>Estatuas que se mudan, un león que pudo ser santo y un Orfeo con violín.</span></a></li>
+        <li><a href="../distritos/retiro/"><img src="../imagenes/distrito-retiro/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes del distrito de Retiro</strong>Una caja fuerte en el fondo del estanque y una noria debajo de la moqueta.</span></a></li>
+        <li><a href="../distritos/salamanca/"><img src="../imagenes/distrito-salamanca/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes del distrito de Salamanca</strong>Un vapor donde hoy hay casas, un agua para reyes y un dios-río que perdió la cabeza.</span></a></li>
+        <li><a href="../distritos/moncloa-aravaca/"><img src="../imagenes/distrito-moncloa-aravaca/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Moncloa-Aravaca</strong>Estanques para patinar, la galería de burlas de Felipe II y un parque sobre escombros.</span></a></li>
+        <li><a href="../distritos/latina/"><img src="../imagenes/distrito-latina/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Latina</strong>Un autobús que se hunde, los pozos de Goya y un arroyo metido en un tubo.</span></a></li>
+        <li><a href="../distritos/carabanchel/"><img src="../imagenes/distrito-carabanchel/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Carabanchel</strong>Barcas que chocan en la ría de una reina y una cuenta de curados escrita en piedra.</span></a></li>
+        <li><a href="../distritos/ciudad-lineal/"><img src="../imagenes/distrito-ciudad-lineal/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Ciudad Lineal</strong>Ocho estanques en fila, un dragón de cemento y una fiesta para regar un árbol.</span></a></li>
+        <li><a href="../distritos/san-blas-canillejas/"><img src="../imagenes/distrito-san-blas-canillejas/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de San Blas-Canillejas</strong>Un túnel con siglos, dos molinos de Chicago y unos peces que volvieron con compañía.</span></a></li>
+        <li><a href="../distritos/barajas/"><img src="../imagenes/distrito-barajas/tarjeta.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><span><strong>Las fuentes de Barajas</strong>Un salón de baile sobre un manantial, once ranas de copia y un foso que gastaba bromas.</span></a></li>
+      </ul>
+      <aside class="anuncio">
+        <p class="rotulo-anuncio">Anuncio</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4511734722878254" data-ad-slot="9021518311" data-ad-format="auto" data-full-width-responsive="false"></ins>
+        <script>
+if (location.hash === '#anuncio') document.currentScript.parentElement.classList.add('prueba'); else (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+      </aside>
+      <p class="pie"><a href="../acerca/#es">Quiénes somos, contacto y privacidad</a> <span id="cookies" hidden>· <a href="#cookies">Privacidad y cookies</a></span><script>
+(function (g) { g.callbackQueue = g.callbackQueue || []; g.callbackQueue.push({ CONSENT_DATA_READY: function () { var s = document.getElementById("cookies"); s.hidden = false; s.querySelector("a").onclick = function (e) { e.preventDefault(); g.showRevocationMessage(); }; } }); })(window.googlefc = window.googlefc || {});
+</script></p>
     </div>
   </article>
 </main>

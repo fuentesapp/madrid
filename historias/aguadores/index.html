@@ -97,6 +97,35 @@ a:focus-visible { outline: 3px solid #ffb95c; outline-offset: 2px; border-radius
 .tarjetas img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #dbe4ee; }
 .tarjetas span { display: block; padding: .7rem .9rem .9rem; font-size: .92rem; line-height: 1.45; color: var(--suave); }
 .tarjetas strong { display: block; margin-bottom: .15rem; font-size: 1.02rem; line-height: 1.3; color: var(--texto); }
+.cuentas { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.cuentas li { font-size: .95rem; color: var(--suave); }
+.cuentas strong { display: block; font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--primario); }
+.zonas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; }
+.zonas a { padding: .35rem .85rem; border: 1px solid var(--borde); border-radius: 999px; background: var(--papel); color: #00436b; font-size: .92rem; text-decoration: none; }
+.zonas a:hover { border-color: var(--primario); background: var(--tonal); }
+.fuente { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 1.15rem; clear: both; margin: 1.4rem 0 0; }
+.fuente > div:only-child { grid-column: 1 / -1; }
+.fuente img { display: block; width: 148px; height: 148px; object-fit: cover; border-radius: 14px; background: #dbe4ee; }
+.fuente h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+.fuente h3 a { color: var(--texto); text-decoration-color: var(--borde); text-underline-offset: .18em; }
+.fuente h3 a:hover { color: var(--primario); text-decoration-color: currentColor; }
+.fuente p { margin: .3rem 0 0; }
+.fuente .sitio { margin-top: .1rem; font-size: .88rem; }
+.mas summary { width: fit-content; margin-top: .3rem; color: var(--primario); text-decoration: underline; list-style: none; cursor: pointer; }
+.mas summary::-webkit-details-marker { display: none; }
+.mas[open] summary { display: none; }
+.fuente .credito { margin-top: .4rem; font-size: .75rem; }
+.fuente .credito a { color: inherit; }
+.cerca { margin: .75rem 0 1.25rem; padding: 0; list-style: none; }
+.cerca li { display: grid; grid-template-columns: 1fr 1.3fr 4.2rem; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid #dfe4ec; color: var(--suave); }
+.cerca strong { font-weight: 600; color: var(--texto); }
+.cerca span { text-align: right; font-variant-numeric: tabular-nums; }
+.barrios { columns: 2; column-gap: 2.5rem; margin: .75rem 0; padding: 0; list-style: none; }
+.barrios li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid #dfe4ec; break-inside: avoid; color: var(--suave); }
+.barrios strong { color: var(--texto); font-variant-numeric: tabular-nums; }
+.referencias.dos { columns: 2; column-gap: 2.5rem; font-size: .82rem; }
+.referencias.dos li { break-inside: avoid; }
+.otros { margin-top: 2rem; }
 dialog.foto { max-width: 96vw; max-height: 96vh; padding: 0; border: 0; border-radius: 12px; background: #101820; color: #fff; }
 dialog.foto::backdrop { background: rgba(8, 12, 16, .88); }
 dialog.foto img { display: block; max-width: 96vw; max-height: calc(96vh - 4.5rem); margin: 0 auto; cursor: zoom-out; }
@@ -128,7 +157,15 @@ dialog.foto p a { color: inherit; }
   .tarjetas span { padding: .55rem .7rem .75rem; font-size: .86rem; }
   .tarjetas strong { font-size: .95rem; }
   .hitos li { grid-template-columns: 4.2rem 1fr; gap: .7rem; }
+  .cuentas { gap: .4rem 1.6rem; }
+  .cuentas strong { font-size: 1.75rem; }
+  .fuente { grid-template-columns: 96px minmax(0, 1fr); gap: .9rem; }
+  .fuente img { width: 96px; height: 96px; border-radius: 12px; }
+  .cerca li { grid-template-columns: 1fr 4rem; }
+  .cerca strong { grid-column: 1 / -1; }
+  .barrios, .referencias.dos { columns: 1; }
 }
+@media (max-width: 360px) { .r { white-space: normal; } }
 @media (max-width: 380px) { .tarjetas { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .fondo, nav.arriba, .anuncio, .botones { display: none; } body { background: #fff; } .tarjeta { box-shadow: none; } }
@@ -161,7 +198,7 @@ dialog.foto p a { color: inherit; }
       <p>La plaza se compraba y se vendía, clientes incluidos. Estaba prohibido, y el trato solía hacerse en secreto<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>. Monlau, en su guía de Madrid de 1850, habla de 1.000 a 2.000 reales<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>; por una de la Puerta del Sol se habían pagado 4.327 en 1823<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>. Para hacerse una idea: con 2.000 reales, una casa tenía para su cuba diaria unos dieciocho años<sup class="r"><a href="#ref-4" title="Rafo y Ribera, memoria sobre la conducción de aguas a Madrid (1849)">4</a></sup>.</p>
       <h2>Correr al fuego, sí. Correr por correr, no</h2>
       <figure class="ancha"><a class="ampliar" href="../../imagenes/aguadores/anton-martin-estereo.webp" title="Ampliar la foto"><img src="../../imagenes/aguadores/anton-martin-estereo.webp" loading="lazy" decoding="async" width="1280" height="638" alt="Cartón con dos fotos casi iguales de una plaza empedrada: casas con balcones, una fuente alta y un puesto con toldo"></a><figcaption>La misma plaza del cuadro en una vista estereoscópica, de entre 1850 y 1880. El rótulo la rebautizó «San Antonio y Martín». <a href="https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Fuente_de_la_Fama_te_Madrid_Madrid_Fuente_y_Plaza_de_San_Antonio_y_Martin._(titel_op_object),_RP-F-F07738.jpg" target="_blank" rel="noopener">Foto: Rijksmuseum · CC0</a></figcaption></figure>
-      <p>Lo de los incendios iba en serio. El primero en llegar cobraba 80 reales, y los siguientes, 20<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>. Al que faltaba le caían diez ducados de multa, y si repetía se quedaba sin licencia<sup class="r"><a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a> <a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>.</p>
+      <p>Lo de los incendios iba en serio. El primero en llegar cobraba 80 reales, y los siguientes, 20<sup class="r"><a href="#ref-1" title="Monlau, «Madrid en la mano» (1850)">1</a></sup>. Al que faltaba le caían diez ducados de multa, y si repetía se quedaba sin licencia<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a> <a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a></sup>.</p>
       <p>Fuera de eso, calma. Ya en 1501, según la web iAgua, el Concejo amenazaba con diez días de cadena a quien fuera a la carrera por la calle con los asnos del agua, porque atropellaban a la gente<sup class="r"><a href="#ref-5" title="iAgua (Águeda García de Durango): los aguadores">5</a></sup>.</p>
       <h2>A paso marcado</h2>
       <p>Los de los asnos acabaron perdiendo el sitio. Llegaron los asturianos, con cubas de madera y a paso marcado, y se quedaron con el oficio, según contaba Capmany en 1863<sup class="r"><a href="#ref-6" title="Capmany, «Origen de las calles de Madrid» (1863)">6</a></sup>. En un recuento del primer tercio del siglo XIX salen 771 aguadores: 682 eran asturianos y 85, gallegos<sup class="r"><a href="#ref-3" title="Revista de Folklore, n.º 362 (Alejandro Peris Barrio, 2012): los antiguos aguadores madrileños">3</a></sup>.</p>
