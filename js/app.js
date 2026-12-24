@@ -1220,6 +1220,8 @@ function ponerAmpliada(ampliada) {
     });
   }
 }
+const codigoVisible = (fuente, clave = 'numero') =>
+  (/^\d/.test(fuente.codigo) && t(clave, fuente.codigo)) || fuente.codigo;
 function pintarFicha() {
   const fuente = estado.seleccion;
   const partes = [
@@ -1233,7 +1235,7 @@ function pintarFicha() {
     insignia(fuente, 'grande'),
     el('div', {},
       el('h1', { texto: titulo(fuente) }),
-      el('p', { clase: 'suave', texto: [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · ') }))));
+      el('p', { clase: 'suave', texto: [t('tipos')[fuente.tipo], codigoVisible(fuente)].filter(Boolean).join(' · ') }))));
   const bloques = bloquesDe(fuente);
   if (bloques.length) {
     const aparte = paginaComun(fuente);
@@ -1463,7 +1465,7 @@ function abrirError(fuente) {
       el('h2', { id: 'titulo-error', texto: t('comunicar_error') }),
       el('button', { clase: 'icono', type: 'button', 'aria-label': t('cerrar'), title: t('cerrar'), onclick: () => dialogo.close() }, icono('cerrar'))),
     el('div', { clase: 'dialogo-cuerpo error-cuerpo' },
-      el('p', { clase: 'cual', texto: [titulo(fuente), fuente.codigo].filter(Boolean).join(' · ') }),
+      el('p', { clase: 'cual', texto: [titulo(fuente), codigoVisible(fuente, 'codigo_numero')].filter(Boolean).join(' · ') }),
       el('p', { texto: t('error_que') }),
       el('a', { clase: 'boton principal', href: enlaceError(fuente) }, icono('editar'), t('error_escribir')),
       el('p', { clase: 'menor' },
@@ -1471,11 +1473,12 @@ function abrirError(fuente) {
       el('p', { clase: 'menor', texto: t('error_averia') })));
   dialogo.showModal();
 }
-const referenciaDe = (fuente) => [titulo(fuente), fuente.codigo ? `(${fuente.codigo})` : ''].filter(Boolean).join(' ');
+const referenciaDe = (fuente) =>
+  [titulo(fuente), fuente.codigo ? `(${codigoVisible(fuente, 'codigo_numero')})` : ''].filter(Boolean).join(' ');
 function enlaceError(fuente) {
   const datos = [
     titulo(fuente),
-    [t('tipos')[fuente.tipo], fuente.codigo].filter(Boolean).join(' · '),
+    [t('tipos')[fuente.tipo], codigoVisible(fuente)].filter(Boolean).join(' · '),
     [detalle(fuente), fuente.barrio, fuente.distrito].filter(Boolean).join(' · '),
     `${fuente.lat.toFixed(5)}, ${fuente.lon.toFixed(5)}`,
     enlaceWeb(fuente),

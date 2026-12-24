@@ -69,7 +69,9 @@ const TERMINOS_DE_CATEGORIA = {
   ornamental: `ornamental ornamentales ornamentals decorativa monumental ${NO_POTABLE}`,
   juegos_agua: `juegos agua playa refresco refrescante chorros pulverizadores ninos kids splash ${NO_POTABLE}`,
 };
-const CONSULTA_CODIGO = /^(fuep?)? ?(\d[\d ]*)$/;
+const CONSULTA_CODIGO = /^(fuep?|f4t)? ?(\d[\d ]*)$/;
+const CONSULTA_NUMERO = /^(?:(?:n|no|num|numero|number|codigo|code) ?(\d{1,3})|(\d{3})) ?([a-z]?)$/;
+const NUMERO_DE_ORNAMENTAL = /^\d{3}[a-z]?$/i;
 const MINIMO_SIN_SERIE = 6;
 const PESO_NOMBRE = 30;
 const PESO_DIRECCION = 20;
@@ -92,7 +94,15 @@ export class Buscador {
     return [...new Set(todas)].slice(0, limite);
   }
   buscarPorCodigo(consulta) {
-    const partesCodigo = CONSULTA_CODIGO.exec(normalizar(consulta));
+    const normalizada = normalizar(consulta);
+    const partesNumero = CONSULTA_NUMERO.exec(normalizada);
+    if (partesNumero) {
+      const numero = (partesNumero[1] || partesNumero[2]).padStart(3, '0') + partesNumero[3];
+      return this.entradas.filter((e) => e.numero.startsWith(numero))
+        .sort((a, b) => comparar(a.numero, b.numero))
+        .map((e) => e.fuente);
+    }
+    const partesCodigo = CONSULTA_CODIGO.exec(normalizada);
     if (!partesCodigo) return [];
     const serie = partesCodigo[1] || '';
     const cifras = partesCodigo[2].replace(/ /g, '');
@@ -217,8 +227,9 @@ function indexar(fuente, dePaginas) {
     palabras: [...pesos.keys()],
     pesos: [...pesos.values()],
     vaciasDelNombre: vacias,
-    serie: (/^fuep?/.exec(fuente.codigo.toLowerCase()) || [''])[0],
-    cifras: fuente.codigo.replace(/\D/g, ''),
+    serie: (/^(?:fuep?|f4t)/.exec(fuente.codigo.toLowerCase()) || [''])[0],
+    cifras: fuente.codigo.replace(/^F4T/i, '').replace(/\D/g, ''),
+    numero: NUMERO_DE_ORNAMENTAL.test(fuente.codigo) ? fuente.codigo.toLowerCase() : '',
   };
 }
 export function parecido(buscada, palabra) {
